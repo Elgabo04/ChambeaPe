@@ -12,10 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('perfil_empleador', function (Blueprint $table) {
-            $table->foreignUuid('id_perfil')->constrained('perfil', 'id_perfil')->onDelete('cascade')->primary();
-            $table->enum('frecuencia_ofrecimiento', ["eventual","casual","frecuente"])->nullable();
+            $table->uuid('id_perfil')->primary();
+            $table->enum('frecuencia_ofrecimiento', ['eventual', 'casual', 'frecuente'])->nullable();
             $table->timestamp('created_at');
             $table->timestamp('updated_at');
+
+            $table->foreign('id_perfil')->references('id_perfil')->on('perfil')->onDelete('cascade');
         });
 
     }

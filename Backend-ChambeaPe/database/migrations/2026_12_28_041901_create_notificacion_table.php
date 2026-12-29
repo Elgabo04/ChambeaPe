@@ -2,34 +2,34 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('notificacion', function (Blueprint $table) {
             $table->uuid('id_notificacion')->primary()->default(DB::raw('gen_random_uuid()'));
-            $table->foreignUuid('id_postulacion')->nullable()->constrained('postulacion', 'id_postulacion')->onDelete('cascade');
-            $table->foreignUuid('id_publicacion')->nullable()->constrained('publicacion', 'id_publicacion')->onDelete('cascade');
-            $table->foreignUuid('id_usuario_emisor')->nullable()->constrained('usuario_beneficiario', 'id_usuario')->onDelete('cascade');
-            $table->foreignUuid('id_usuario_receptor')->constrained('usuario_beneficiario', 'id_usuario')->onDelete('cascade');
+            $table->uuid('id_postulacion')->nullable();
+            $table->uuid('id_publicacion')->nullable();
+            $table->uuid('id_usuario_emisor')->nullable();
+            $table->uuid('id_usuario_receptor');
             $table->string('titulo');
             $table->text('mensaje');
             $table->timestamp('fecha_envio')->index()->useCurrent();
-            $table->enum('tipo_notificacion', ["nueva_postulacion","postulacion_aceptada","postulacion_rechazada","sistema","interseccion","trabajo_cerca","empleador_cerca","calificar_empleado","calificar_empleador"]);
+            $table->enum('tipo_notificacion', ['nueva_postulacion', 'postulacion_aceptada', 'postulacion_rechazada', 'sistema', 'interseccion', 'trabajo_cerca', 'empleador_cerca', 'calificar_empleado', 'calificar_empleador']);
             $table->boolean('leido')->default(false);
-            $table->index(['id_usuario_receptor', 'leido']);
-        });
 
+            $table->index(['id_usuario_receptor', 'leido']);
+
+            $table->foreign('id_postulacion')->references('id_postulacion')->on('postulacion')->onDelete('cascade');
+            $table->foreign('id_publicacion')->references('id_publicacion')->on('publicacion')->onDelete('cascade');
+            $table->foreign('id_usuario_emisor')->references('id_usuario')->on('usuario_beneficiario')->onDelete('cascade');
+            $table->foreign('id_usuario_receptor')->references('id_usuario')->on('usuario_beneficiario')->onDelete('cascade');
+        });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('notificacion');

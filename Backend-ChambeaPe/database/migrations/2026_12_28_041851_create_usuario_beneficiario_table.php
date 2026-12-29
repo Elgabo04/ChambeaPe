@@ -12,13 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('usuario_beneficiario', function (Blueprint $table) {
-            $table->foreignUuid('id_usuario')->constrained('usuario', 'id_usuario')->onDelete('cascade')->primary();
+            $table->uuid('id_usuario')->primary();
             $table->string('sub')->unique()->nullable();
             $table->string('dni')->unique()->nullable();
             $table->boolean('email_verified')->default(false);
-            $table->enum('rol_usuario', ["empleado","empleador"]);
+            $table->enum('rol_usuario', ['empleado', 'empleador']);
             $table->date('fecha_nacimiento')->nullable();
+
+            $table->foreign('id_usuario')->references('id_usuario')->on('usuario')->onDelete('cascade');
         });
+
 
     }
 

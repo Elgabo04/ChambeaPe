@@ -12,8 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('admin', function (Blueprint $table) {
-            $table->foreignUuid('id_usuario')->constrained('usuario', 'id_usuario')->onDelete('cascade')->primary();
-            $table->enum('tipo_admin', ["total","parcial"]);
+            $table->uuid('id_usuario')->primary();
+            $table->enum('tipo_admin', ['total', 'parcial']);
+
+            $table->foreign('id_usuario')->references('id_usuario')->on('usuario')->onDelete('cascade');
         });
 
     }
